@@ -1,0 +1,72 @@
+.slider {
+  --v: 0;
+  --h: 4px;
+  --track: var(--fill-2);
+  --fill-color: var(--text-2);
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.slider__track {
+  position: relative;
+  width: 100%;
+  height: var(--h);
+  border-radius: 99px;
+  background: var(--track);
+  overflow: hidden;
+  transition: height 0.2s var(--ease);
+}
+.slider__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  background: var(--fill-color);
+}
+.slider__thumb {
+  position: absolute;
+  left: calc(var(--v) * 100%);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+}
+.slider:hover .slider__thumb,
+.slider.is-dragging .slider__thumb {
+  transform: scale(1.1);
+}
+
+/* Thin variant (top bar "LCD" display) */
+.slider--thin {
+  --h: 3px;
+  height: 8px;
+  --track: transparent;
+  --fill-color: var(--text-3);
+}
+.slider--thin:hover {
+  --fill-color: var(--text-2);
+}
+
+/* Variante vetro (player a schermo intero) */
+.slider--glass {
+  --h: 7px;
+  height: 22px;
+  --track: rgba(255, 255, 255, 0.22);
+  --fill-color: rgba(255, 255, 255, 0.75);
+}
+.slider--glass .slider__track {
+  mix-blend-mode: plus-lighter;
+}
+.slider--glass:hover,
+.slider--glass.is-dragging {
+  --h: 11px;
+  --fill-color: #fff;
+}

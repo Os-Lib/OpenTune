@@ -1,0 +1,30 @@
+.app {
+  height: 100%;
+  overflow: hidden;
+}
+.app--desktop {
+  display: flex;
+}
+.app__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+.content > .page {
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+.content--mobile {
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(var(--tabbar-h) + var(--miniplayer-h) + var(--safe-bottom) + 20px);
+}

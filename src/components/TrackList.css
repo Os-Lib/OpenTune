@@ -1,0 +1,217 @@
+.tracklist {
+  padding: 0 var(--content-pad);
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 70px auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  user-select: none;
+}
+.tracklist--album .tl-row:nth-child(odd) {
+  background: color-mix(in srgb, var(--fill) 45%, transparent);
+}
+.tracklist--playlist .tl-row,
+.tracklist--compact .tl-row {
+  grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 70px auto;
+  min-height: 52px;
+  border-bottom: 0.5px solid var(--separator);
+  border-radius: 0;
+}
+.tl-row:hover {
+  background: var(--hover) !important;
+}
+.tl-row.is-current .tl-title__name,
+.tl-row.is-current .tl-num {
+  color: var(--accent-text);
+}
+.tl-row--header {
+  min-height: 32px;
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 500;
+}
+.tl-row--header:hover {
+  background: none !important;
+}
+
+.tl-lead {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.tl-num {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.tl-art {
+  position: relative;
+  width: 40px;
+}
+.tl-art .artwork {
+  border-radius: 4px;
+}
+.tl-art__bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+.tl-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  opacity: 0;
+  border-radius: 4px;
+}
+.tracklist--playlist .tl-play,
+.tracklist--compact .tl-play {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+}
+@media (hover: hover) {
+  .tl-row:hover .tl-play {
+    opacity: 1;
+  }
+  .tl-row:hover .tl-num {
+    opacity: 0;
+  }
+}
+
+.tl-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tl-title__name {
+  display: flex;
+  align-items: center;
+}
+.tl-title__artist {
+  display: none;
+  color: var(--text-2);
+}
+.tl-artist,
+.tl-album {
+  color: var(--text-2);
+}
+.tl-artist:hover,
+.tl-album:hover,
+.tl-title__artist:hover {
+  text-decoration: underline;
+}
+.tl-dur {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.tl-fav {
+  color: var(--accent);
+}
+.tl-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.tl-reorder {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+.tl-reorder:hover:not(:disabled) {
+  background: var(--fill);
+  color: var(--text);
+}
+.tl-reorder:disabled {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.tl-more {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--accent);
+  opacity: 0;
+}
+.tl-row:hover .tl-more,
+.tl-row:focus-within .tl-more,
+.tl-row:hover .tl-reorder:not(:disabled),
+.tl-row:focus-within .tl-reorder:not(:disabled) {
+  opacity: 1;
+}
+
+@media (max-width: 1000px) {
+  .tracklist--playlist .tl-row,
+  .tracklist--compact .tl-row {
+    grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr) 70px auto;
+  }
+  .tracklist--playlist .tl-album,
+  .tracklist--compact .tl-album {
+    display: none;
+  }
+}
+
+/* ---------- Telefono: righe iOS ---------- */
+@media (max-width: 760px) {
+  .tracklist {
+    padding: 0 0 0 var(--content-pad);
+  }
+  .tl-row {
+    font-size: 16px;
+    padding: 0 var(--content-pad) 0 0;
+    min-height: 48px;
+    gap: 14px;
+    border-radius: 0;
+    background: none !important;
+    border-bottom: 0.5px solid var(--separator);
+  }
+  .tracklist--album .tl-row {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+  }
+  .tracklist--playlist .tl-row,
+  .tracklist--compact .tl-row {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    min-height: 60px;
+  }
+  .tl-art {
+    width: 48px;
+  }
+  .tl-artist,
+  .tl-album,
+  .tl-dur,
+  .tl-row--header {
+    display: none !important;
+  }
+  .tl-title__artist {
+    display: block;
+    font-size: 14px;
+  }
+  .tl-more,
+  .tl-reorder:not(:disabled) {
+    opacity: 1;
+    color: var(--text);
+  }
+  .tl-row:active {
+    background: var(--hover) !important;
+  }
+}

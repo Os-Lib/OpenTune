@@ -1,0 +1,233 @@
+.sidebar {
+  width: var(--sidebar-w);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-sidebar);
+  border-right: 0.5px solid var(--separator);
+  user-select: none;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 24px 18px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.sidebar__search {
+  position: relative;
+  margin: 0 20px 14px;
+  color: var(--text-2);
+}
+.sidebar__search svg {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.sidebar__search input {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px 0 28px;
+  border-radius: 7px;
+  border: 0.5px solid var(--separator-strong);
+  background: var(--bg);
+  font-size: 13px;
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.sidebar__search input::placeholder {
+  color: var(--text-2);
+}
+.sidebar__search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.sidebar__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px 16px;
+}
+
+.sb-section {
+  margin: 18px 12px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.sb-section--with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sb-section__action {
+  background: none;
+  border: none;
+  color: var(--text-2);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.sb-section__action:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  margin: 1px 0;
+  border-radius: 7px;
+  font-size: 14px;
+  color: var(--text);
+  transition: background 0.12s;
+}
+.sb-item:hover {
+  background: var(--hover);
+}
+.sb-item.is-active {
+  background: var(--selected);
+}
+.sb-item__icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  color: var(--accent);
+  flex: none;
+}
+
+.sidebar__footer {
+  padding: 12px 20px 16px;
+  border-top: 0.5px solid var(--separator);
+}
+
+/* Styles for playlist folders */
+.sb-folder {
+  margin: 2px 0;
+}
+.sb-folder__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s, color 0.12s;
+}
+.sb-folder__head:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.sb-folder__head.is-dragover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  outline: 1px dashed var(--accent);
+}
+.sb-folder__toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.sb-folder__icon {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.sb-folder__name {
+  flex: 1;
+  min-width: 0;
+}
+.sb-folder__more {
+  opacity: 0;
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.15s;
+}
+.sb-folder__head:hover .sb-folder__more {
+  opacity: 1;
+}
+.sb-folder__more:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.sb-folder__items {
+  padding-left: 12px;
+}
+.sb-item--indented {
+  font-size: 13px;
+  height: 28px;
+}
+
+/* Popover menu (+ New Playlist / New Folder) */
+.sb-section--relative {
+  position: relative;
+}
+.sb-plus-menu {
+  position: absolute;
+  top: 28px;
+  right: 8px;
+  z-index: 100;
+  background: var(--bg-elevated, #242428);
+  border: 1px solid var(--separator, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  animation: sb-menu-in 0.15s ease-out;
+}
+@keyframes sb-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sb-plus-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+.sb-plus-menu button:hover {
+  background: var(--hover, rgba(255, 255, 255, 0.08));
+}
+

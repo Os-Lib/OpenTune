@@ -1,0 +1,81 @@
+.artwork {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: var(--fill);
+  flex: none;
+}
+.artwork::after {
+  /* Subtle thin border matching album covers */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px var(--art-border);
+  pointer-events: none;
+}
+.artwork--round {
+  border-radius: 50%;
+}
+.artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.artwork__fallback-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.artwork__sun {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 54%;
+  top: 22%;
+  opacity: 0.9;
+  filter: blur(0.5px);
+}
+.artwork__badge {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: max(9px, 6.5cqi);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  letter-spacing: -0.02em;
+}
+.artwork__badge svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.artwork__text {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 14%;
+  font-size: 14cqi;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+}
+@container (max-width: 80px) {
+  .artwork__text,
+  .artwork__badge {
+    display: none;
+  }
+}

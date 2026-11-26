@@ -1,0 +1,109 @@
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 var(--content-pad) 22px;
+  padding: 34px 0 12px;
+  border-bottom: 0.5px solid var(--separator);
+}
+.page-title h1 {
+  flex: 1;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.back-bar {
+  display: flex;
+  align-items: center;
+  margin: 0 0 6px -10px;
+  font-size: 17px;
+  color: var(--accent-text);
+  align-self: flex-start;
+}
+
+.collection {
+  display: flex;
+  align-items: flex-end;
+  gap: 36px;
+  padding: 36px var(--content-pad) 28px;
+}
+.collection__art {
+  width: clamp(180px, 22vw, 270px) !important;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+.collection__info {
+  min-width: 0;
+  flex: 1;
+}
+.collection__title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.collection__subtitle {
+  font-size: 22px;
+  color: var(--accent-text);
+}
+.collection__subtitle a:hover {
+  text-decoration: underline;
+}
+.collection__meta {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+.collection__desc {
+  margin-top: 12px;
+  max-width: 640px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.collection__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .page-title {
+    padding: calc(var(--safe-top) + 44px) 0 4px;
+    margin-bottom: 14px;
+    border-bottom: 0;
+  }
+  .page-title h1 {
+    font-size: 34px;
+  }
+  .collection {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding-top: calc(var(--safe-top) + 10px);
+  }
+  .collection__art {
+    width: min(68vw, 280px) !important;
+  }
+  .collection__title {
+    font-size: 22px;
+  }
+  .collection__subtitle {
+    font-size: 20px;
+  }
+  .collection__actions {
+    margin-top: 16px;
+    width: 100%;
+  }
+  .collection__desc {
+    font-size: 14px;
+  }
+}

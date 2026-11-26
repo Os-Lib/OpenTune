@@ -1,0 +1,112 @@
+.namedlg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: namedlg-fade 0.18s ease-out;
+}
+
+@keyframes namedlg-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.namedlg-box {
+  width: 100%;
+  max-width: 380px;
+  background: var(--bg-elevated, #202024);
+  border: 1px solid var(--separator, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  padding: 22px;
+  color: var(--text, #fff);
+  animation: namedlg-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes namedlg-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.namedlg-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.namedlg-input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--separator, rgba(255, 255, 255, 0.15));
+  background: var(--fill, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: var(--text, #fff);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  box-sizing: border-box;
+}
+
+.namedlg-input:focus {
+  border-color: var(--accent, #fa2d48);
+  background: var(--fill-2, rgba(255, 255, 255, 0.12));
+}
+
+.namedlg-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.namedlg-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.namedlg-btn:active {
+  transform: scale(0.97);
+}
+
+.namedlg-btn--cancel {
+  background: var(--fill, rgba(255, 255, 255, 0.08));
+  color: var(--text, #fff);
+}
+
+.namedlg-btn--cancel:hover {
+  background: var(--fill-2, rgba(255, 255, 255, 0.14));
+}
+
+.namedlg-btn--confirm {
+  background: var(--accent, #fa2d48);
+  color: #fff;
+}
+
+.namedlg-btn--confirm:hover {
+  opacity: 0.9;
+}
+
+.namedlg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
